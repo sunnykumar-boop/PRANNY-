@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pranny Films — Studio Management &amp; Online Booking System</title>
+  <link rel="icon" type="image/jpeg" href="assets/pranny-logo.jpg" />
+  <meta name="description" content="Pranny Films is a boutique film production house, soundstage rental studio, and post-production lab with online session booking and integrated studio management." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       PUBLIC WEBSITE SHELL
+       ===================================================================== -->
+  <div id="public-shell" class="public-shell">
+    <!-- Top Navigation -->
+    <header id="site-header" class="site-header">
+      <div class="nav-inner container">
+        <a href="#hero" class="brand" aria-label="Pranny Films Home">
+          <img src="assets/pranny-logo.jpg" alt="Pranny Films Logo" class="brand-logo" />
+          <span class="brand-text">
+            <strong>PRANNY FILMS</strong>
+            <small>STUDIO &amp; PRODUCTION</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="#hero">Home</a>
+          <a href="#services">Services</a>
+          <a href="#portfolio">Work</a>
+          <a href="#stages">Stages</a>
+          <a href="#booking">Book Online</a>
+          <a href="#tracker">Track Order</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="currency-toggle" class="btn-ghost-sm mono" title="Switch currency (INR / USD)" aria-label="Switch currency">₹ INR</button>
+          <button id="open-customer-btn" class="btn-ghost-sm nav-customer-btn" aria-label="Customer Login">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+            <span id="customer-btn-label">Client Login</span>
+          </button>
+          <button id="open-admin-btn" class="btn-outline-sm" title="Private Admin Login">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Studio Portal
+          </button>
+          <a href="#booking" class="btn-primary-sm">Book Session</a>
+          <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-nav" class="mobile-nav" hidden>
+        <a href="#hero">Home</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Work</a>
+        <a href="#stages">Stages</a>
+        <a href="#booking">Book Online</a>
+        <a href="#tracker">Track Order</a>
+        <div class="mobile-nav-actions">
+          <button id="mobile-customer-btn" class="btn-outline-sm full">Client Login</button>
+          <button id="mobile-admin-btn" class="btn-outline-sm full">Studio Portal</button>
+          <a href="#booking" class="btn-primary-sm full mobile-span-2">Book Session</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Home Page (Hero + Wedding & Pre-Wedding Showcase) -->
+      <section id="hero" class="home-page">
+        <div class="hero">
+          <div class="hero-media">
+            <img id="home-hero-img" src="assets/wedding-cinema.jpg" alt="Royal golden-hour Indian wedding cinema still by Pranny Films" class="hero-img" />
+            <div class="hero-vignette"></div>
+          </div>
+          <div class="hero-content container">
+            <p class="eyebrow fade-up">EST. 2019 · WEDDING CINEMA, PRE-WEDDING &amp; STUDIO HOUSE</p>
+            <h1 class="hero-title fade-up">
+              Every frame tells<br /><em>a lasting story.</em>
+            </h1>
+            <p class="hero-lead fade-up">
+              Royal wedding narratives, golden-hour pre-wedding films, and boutique soundstages — with live calendar availability, transparent pricing, and real-time order tracking.
+            </p>
+            <div class="hero-cta-row fade-up">
+              <a href="#booking" class="btn-primary">
+                Reserve a Shoot Date
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#portfolio" class="btn-ghost">
+                <span class="play-ring" aria-hidden="true">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </span>
+                View Screening Room
+              </a>
+            </div>
+
+            <div class="hero-meta-strip fade-up">
+              <div class="meta-item">
+                <span class="meta-val mono">180+</span>
+                <span class="meta-lbl">Films Delivered</span>
+              </div>
+              <div class="meta-sep"></div>
+              <div class="meta-item">
+                <span class="meta-val mono">4</span>
+                <span class="meta-lbl">Dedicated Stages</span>
+              </div>
+              <div class="meta-sep"></div>
+              <div class="meta-item">
+                <span class="meta-val mono" id="hero-open-dates">—</span>
+                <span class="meta-lbl">Open Dates Next 30d</span>
+              </div>
+              <div class="meta-sep hide-sm"></div>
+              <div class="meta-item hide-sm">
+                <span class="meta-val mono">4K–8K</span>
+                <span class="meta-lbl">ARRI · RED Pipeline</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="container home-dir-wrap">
+            <div class="home-dir-grid">
+              <a href="#services" class="home-dir-card">
+                <span class="mono">01</span>
+                <strong>Services</strong>
+                <small>Packages &amp; Rates →</small>
+              </a>
+              <a href="#portfolio" class="home-dir-card">
+                <span class="mono">02</span>
+                <strong>Work</strong>
+                <small>Screening Room →</small>
+              </a>
+              <a href="#stages" class="home-dir-card">
+                <span class="mono">03</span>
+                <strong>Stages</strong>
+                <small>Spaces &amp; Gear Vault →</small>
+              </a>
+              <a href="#booking" class="home-dir-card">
+                <span class="mono">04</span>
+                <strong>Book Online</strong>
+                <small>Live Calendar →</small>
+              </a>
+              <a href="#tracker" class="home-dir-card">
+                <span class="mono">05</span>
+                <strong>Track Order</strong>
+                <small>Production Status →</small>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Home Wedding & Pre-Wedding Signature Scenes -->
+        <div class="home-showcase">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">SIGNATURE STORIES</p>
+                <h2 class="section-title">Wedding &amp; <em>pre-wedding cinema.</em></h2>
+              </div>
+              <p class="section-desc">
+                Timeless heritage ceremonies, golden-hour palace courtyards, and sunlit candid moments crafted to feel like feature cinema.
+              </p>
+            </div>
+
+            <div id="home-wedding-grid" class="wedding-showcase-grid"></div>
+
+            <div class="home-cta-banner">
+              <div>
+                <p class="eyebrow" style="margin-bottom:6px;">2027 — 2028 WEDDING SEASON OPEN</p>
+                <h3>Planning your wedding or pre-wedding shoot?</h3>
+                <p class="td-sub" style="font-size:0.9rem; margin-top:4px;">Check live studio &amp; travel dates and lock your crew online in minutes.</p>
+              </div>
+              <div class="row-gap">
+                <a href="#booking" class="btn-primary">Book Your Date →</a>
+                <a href="#services" class="btn-outline">View Packages</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services & Packages -->
+      <section id="services" class="section page-view">
+        <div class="container">
+          <a href="#hero" class="page-back-link mono">← Back to Home</a>
+          <div class="section-head reveal visible">
+            <div>
+              <p class="eyebrow">01 / PRODUCTION &amp; HIRE</p>
+              <h2 class="section-title">Crafted packages, <em>clear pricing.</em></h2>
+            </div>
+            <p class="section-desc">
+              Select a turnkey production crew or dry-hire one of our stages. Rates sync live with our studio management desk and booking calendar.
+            </p>
+          </div>
+          <div id="services-grid" class="services-grid"></div>
+        </div>
+      </section>
+
+      <!-- Portfolio / Screening Room -->
+      <section id="portfolio" class="section section-alt page-view">
+        <div class="container">
+          <a href="#hero" class="page-back-link mono">← Back to Home</a>
+          <div class="section-head reveal visible">
+            <div>
+              <p class="eyebrow">02 / SCREENING ROOM</p>
+              <h2 class="section-title">Selected works <em>2027 — 2028</em></h2>
+            </div>
+            <div id="portfolio-filters" class="filter-pills" role="tablist" aria-label="Filter portfolio by category"></div>
+          </div>
+          <div id="portfolio-grid" class="portfolio-grid"></div>
+        </div>
+      </section>
+
+      <!-- Studio Stages & Equipment Locker -->
+      <section id="stages" class="section page-view">
+        <div class="container">
+          <a href="#hero" class="page-back-link mono">← Back to Home</a>
+          <div class="section-head reveal visible">
+            <div>
+              <p class="eyebrow">03 / THE STUDIO HOUSE</p>
+              <h2 class="section-title">Spaces built for <em>light &amp; sound.</em></h2>
+            </div>
+            <p class="section-desc">
+              Purpose-built production environments in the heart of the city, backed by an in-house cinema camera, lens, and lighting vault.
+            </p>
+          </div>
+
+          <div id="stages-grid" class="stages-grid"></div>
+
+          <div class="locker-panel reveal">
+            <div class="locker-head">
+              <div>
+                <p class="eyebrow">IN-HOUSE GEAR VAULT</p>
+                <h3>Live Equipment Availability</h3>
+              </div>
+              <a href="#booking" class="btn-outline-sm">Add Gear to Booking</a>
+            </div>
+            <div id="public-equipment-list" class="locker-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Online Booking System Wizard -->
+      <section id="booking" class="section section-booking page-view">
+        <div class="container">
+          <a href="#hero" class="page-back-link mono">← Back to Home</a>
+          <div class="section-head reveal visible">
+            <div>
+              <p class="eyebrow">04 / ONLINE BOOKING SYSTEM</p>
+              <h2 class="section-title">Lock your date <em>in minutes.</em></h2>
+            </div>
+            <p class="section-desc">
+              Real-time availability prevents double bookings. Configure your shoot, pick equipment add-ons, and receive an instant reference ID &amp; printable estimate.
+            </p>
+          </div>
+
+          <div class="booking-shell reveal">
+            <!-- Left: Wizard -->
+            <div class="booking-wizard">
+              <!-- Step Progress Bar -->
+              <div class="wizard-steps" role="tablist" aria-label="Booking steps">
+                <button type="button" class="wiz-step active" data-step="1">
+                  <span class="mono">01</span> Package
+                </button>
+                <button type="button" class="wiz-step" data-step="2">
+                  <span class="mono">02</span> Date &amp; Slot
+                </button>
+                <button type="button" class="wiz-step" data-step="3">
+                  <span class="mono">03</span> Gear Vault
+                </button>
+                <button type="button" class="wiz-step" data-step="4">
+                  <span class="mono">04</span> Details
+                </button>
+              </div>
+
+              <!-- Step 1: Service Selection -->
+              <div id="wiz-panel-1" class="wiz-panel active">
+                <h3 class="wiz-heading">Choose your production service or stage</h3>
+                <div id="booking-services-picker" class="picker-grid"></div>
+
+                <div class="field-group mt-24">
+                  <label for="booking-stage-select" class="field-label">Preferred Studio Stage / Location</label>
+                  <select id="booking-stage-select" class="input">
+                    <option value="Soundstage A">Soundstage A (2,400 sq ft)</option>
+                    <option value="Cyclorama Floor">Cyclorama Floor (1,800 sq ft)</option>
+                    <option value="Acoustic Stage B">Acoustic Stage B (Podcast / Interview)</option>
+                    <option value="Color Suite 01">Color Suite 01 (DI / Post-Production)</option>
+                    <option value="On Location">On Location (Client Venue)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Step 2: Live Calendar & Time Slot -->
+              <div id="wiz-panel-2" class="wiz-panel">
+                <div class="cal-header-bar">
+                  <div>
+                    <h3 class="wiz-heading">Select shoot date &amp; call time</h3>
+                    <p class="wiz-sub">Booked and studio-blocked dates are locked automatically.</p>
+                  </div>
+                  <div class="cal-nav">
+                    <button type="button" id="bk-cal-prev" class="icon-btn" aria-label="Previous month">‹</button>
+                    <span id="bk-cal-title" class="mono cal-title">Dec 2026</span>
+                    <button type="button" id="bk-cal-next" class="icon-btn" aria-label="Next month">›</button>
+                  </div>
+                </div>
+
+                <div class="cal-weekdays mono">
+                  <span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span>
+                </div>
+                <div id="bk-cal-grid" class="cal-grid"></div>
+
+                <div class="cal-legend">
+                  <span><i class="leg leg-avail"></i>Available</span>
+                  <span><i class="leg leg-selected"></i>Selected</span>
+                  <span><i class="leg leg-booked"></i>Booked</span>
+                  <span><i class="leg leg-blocked"></i>Studio Hold</span>
+                </div>
+
+                <div class="field-group mt-24">
+                  <label class="field-label">Select Time Slot</label>
+                  <div id="time-slot-grid" class="slot-grid">
+                    <button type="button" class="slot-pill active" data-slot="Full Day (09:00 – 19:00)">Full Day · 09:00–19:00</button>
+                    <button type="button" class="slot-pill" data-slot="Morning (09:00 – 13:00)">Morning · 09:00–13:00</button>
+                    <button type="button" class="slot-pill" data-slot="Afternoon (13:00 – 20:00)">Afternoon · 13:00–20:00</button>
+                    <button type="button" class="slot-pill" data-slot="Evening (14:00 – 22:00)">Evening · 14:00–22:00</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 3: Equipment Add-ons -->
+              <div id="wiz-panel-3" class="wiz-panel">
+                <h3 class="wiz-heading">Enhance with cinema gear &amp; crew add-ons</h3>
+                <p class="wiz-sub">Optional upgrades — items currently in maintenance are temporarily disabled.</p>
+                <div id="booking-addons-list" class="addons-grid"></div>
+              </div>
+
+              <!-- Step 4: Client Details -->
+              <div id="wiz-panel-4" class="wiz-panel">
+                <h3 class="wiz-heading">Your contact details &amp; shoot brief</h3>
+                <div class="form-grid">
+                  <div class="field-group">
+                    <label for="bk-name" class="field-label">Full Name *</label>
+                    <input type="text" id="bk-name" class="input" placeholder="e.g. Meera Sharma" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="bk-company" class="field-label">Brand / Organization</label>
+                    <input type="text" id="bk-company" class="input" placeholder="Optional (or Private Client)" />
+                  </div>
+                  <div class="field-group">
+                    <label for="bk-email" class="field-label">Email Address *</label>
+                    <input type="email" id="bk-email" class="input" placeholder="you@domain.com" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="bk-phone" class="field-label">Phone / WhatsApp *</label>
+                    <input type="tel" id="bk-phone" class="input" placeholder="+91 98XXX XXXXX" required />
+                  </div>
+                  <div class="field-group span-2">
+                    <label for="bk-brief" class="field-label">Creative Brief / References</label>
+                    <textarea id="bk-brief" class="input textarea" rows="3" placeholder="Tell us about your vision, deliverable goals, locations, or special rigging requirements..."></textarea>
+                  </div>
+                </div>
+
+                <!-- Payment Method Selector (UPI / ATM Card / NetBanking) -->
+                <div class="pay-section mt-24">
+                  <div class="pay-head">
+                    <div>
+                      <p class="eyebrow" style="margin-bottom:4px;">PAYMENT OPTION</p>
+                      <h4 class="pay-title">How would you like to pay?</h4>
+                    </div>
+                    <span class="status-pill st-accent">Demo Checkout</span>
+                  </div>
+
+                  <!-- Amount Plan Toggle -->
+                  <div class="pay-plan-row" role="radiogroup" aria-label="Payment amount plan">
+                    <button type="button" class="pay-plan-btn active" data-pay-plan="deposit">
+                      <strong>50% Advance</strong>
+                      <small id="plan-deposit-amt" class="mono">₹0</small>
+                    </button>
+                    <button type="button" class="pay-plan-btn" data-pay-plan="full">
+                      <strong>Full Payment</strong>
+                      <small id="plan-full-amt" class="mono">₹0</small>
+                    </button>
+                    <button type="button" class="pay-plan-btn" data-pay-plan="studio">
+                      <strong>Pay at Studio</strong>
+                      <small class="mono">₹0 Now</small>
+                    </button>
+                  </div>
+
+                  <!-- Method Cards -->
+                  <div id="pay-methods-wrap">
+                    <div class="pay-method-grid" role="radiogroup" aria-label="Payment method">
+                      <button type="button" class="pay-method-card active" data-pay-method="UPI">
+                        <span class="pm-icon" aria-hidden="true">₹</span>
+                        <strong>UPI</strong>
+                        <small>GPay · PhonePe · Paytm</small>
+                      </button>
+                      <button type="button" class="pay-method-card" data-pay-method="ATM / Debit Card">
+                        <span class="pm-icon" aria-hidden="true">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                        </span>
+                        <strong>ATM / Card</strong>
+                        <small>Debit · Credit · RuPay</small>
+                      </button>
+                      <button type="button" class="pay-method-card" data-pay-method="NetBanking">
+                        <span class="pm-icon" aria-hidden="true">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 18h20M12 3l10 5H2l10-5z"/></svg>
+                        </span>
+                        <strong>NetBanking</strong>
+                        <small>SBI · HDFC · ICICI · All Banks</small>
+                      </button>
+                    </div>
+
+                    <!-- UPI Detail Box -->
+                    <div id="pay-panel-upi" class="pay-detail-panel active">
+                      <div class="upi-qr-layout">
+                        <button type="button" class="upi-qr-card" id="open-qr-zoom" title="Click to enlarge QR code" aria-label="Enlarge Pranny Films UPI QR code">
+                          <img src="assets/upi-qr.jpg" alt="Pranny Films - Sunny Kumar All-in-One UPI QR Code" class="upi-qr-img" />
+                          <span class="upi-qr-hint mono">Tap to enlarge QR</span>
+                        </button>
+                        <div class="upi-qr-info">
+                          <span class="sum-lbl">All-in-One UPI QR · Sunny Kumar</span>
+                          <div class="row-gap" style="margin-top:6px;">
+                            <strong class="mono" style="color:var(--accent-bright);">prannyfilms@upi</strong>
+                            <button type="button" id="copy-upi-btn" class="kb-btn">Copy</button>
+                          </div>
+                          <small class="td-sub" style="margin-top:6px; line-height:1.45;">
+                            Scan the QR code using Google Pay, PhonePe, Paytm, or any UPI app to pay your booking amount.
+                          </small>
+                          <div class="field-group mt-12">
+                            <label for="pay-upi-id" class="field-label">Your UPI ID / UTR Ref (Optional)</label>
+                            <input type="text" id="pay-upi-id" class="input" placeholder="yourname@okaxis or UTR number" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- ATM / Card Detail Box -->
+                    <div id="pay-panel-card" class="pay-detail-panel">
+                      <div class="form-grid">
+                        <div class="field-group span-2">
+                          <label for="pay-card-holder" class="field-label">Name on ATM / Debit Card</label>
+                          <input type="text" id="pay-card-holder" class="input" placeholder="e.g. Ananya Kapoor" />
+                        </div>
+                        <div class="field-group">
+                          <label for="pay-card-network" class="field-label">Card Type / Network</label>
+                          <select id="pay-card-network" class="input">
+                            <option value="RuPay Debit / ATM">RuPay Debit / ATM</option>
+                            <option value="Visa Debit / Credit">Visa Debit / Credit</option>
+                            <option value="Mastercard Debit / Credit">Mastercard Debit / Credit</option>
+                          </select>
+                        </div>
+                        <div class="field-group">
+                          <label for="pay-card-last4" class="field-label">Last 4 Digits (Demo)</label>
+                          <input type="text" id="pay-card-last4" class="input mono" maxlength="4" placeholder="4242" />
+                        </div>
+                      </div>
+                      <p class="demo-hint">Demo checkout only — please do not enter real card numbers, CVV, or ATM PIN.</p>
+                    </div>
+
+                    <!-- NetBanking Detail Box -->
+                    <div id="pay-panel-netbanking" class="pay-detail-panel">
+                      <div class="form-grid">
+                        <div class="field-group">
+                          <label for="pay-bank-select" class="field-label">Select Your Bank</label>
+                          <select id="pay-bank-select" class="input">
+                            <option value="State Bank of India (SBI)">State Bank of India (SBI)</option>
+                            <option value="HDFC Bank">HDFC Bank</option>
+                            <option value="ICICI Bank">ICICI Bank</option>
+                            <option value="Axis Bank">Axis Bank</option>
+                            <option value="Punjab National Bank (PNB)">Punjab National Bank (PNB)</option>
+                            <option value="Bank of Baroda">Bank of Baroda</option>
+                            <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                            <option value="Canara Bank">Canara Bank</option>
+                          </select>
+                        </div>
+                        <div class="field-group">
+                          <label for="pay-nb-ref" class="field-label">UTR / Reference (Optional)</label>
+                          <input type="text" id="pay-nb-ref" class="input mono" placeholder="e.g. NEFT2026XXXX" />
+                        </div>
+                      </div>
+                      <p class="demo-hint">Supports IMPS, NEFT, and RTGS across all major Indian banks (demo simulation).</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="deposit-note">
+                  <strong>Booking Hold Policy:</strong> Submitting locks your slot immediately. You can pay via <strong>UPI, ATM/Debit Card, or NetBanking</strong> now, or settle at our Barauni studio.
+                </div>
+              </div>
+
+              <!-- Confirmation Screen -->
+              <div id="wiz-panel-success" class="wiz-panel success-panel">
+                <div class="success-badge" aria-hidden="true">✓</div>
+                <p class="eyebrow">BOOKING CONFIRMED</p>
+                <h3>We've locked your slot at Pranny Films.</h3>
+                <p class="wiz-sub">Save your reference code below to track production progress inside the Client Tracker or print your estimate.</p>
+                <div class="ref-box">
+                  <span>BOOKING REFERENCE</span>
+                  <strong id="success-ref-id" class="mono">PF-2026-1048</strong>
+                </div>
+                <div id="success-summary" class="success-summary"></div>
+                <div id="success-pay-options" class="success-pay-box" hidden></div>
+                <div class="success-actions">
+                  <button type="button" id="print-receipt-btn" class="btn-primary">Print / Save Receipt</button>
+                  <button type="button" id="track-new-btn" class="btn-outline">Track This Order</button>
+                  <button type="button" id="book-another-btn" class="btn-ghost-sm">Book Another</button>
+                </div>
+              </div>
+
+              <!-- Footer Navigation Controls -->
+              <div id="wiz-footer" class="wiz-footer">
+                <button type="button" id="wiz-back-btn" class="btn-ghost-sm" disabled>← Previous</button>
+                <button type="button" id="wiz-next-btn" class="btn-primary">Continue →</button>
+              </div>
+            </div>
+
+            <!-- Right: Sticky Live Estimate Summary -->
+            <aside class="booking-summary" aria-label="Live booking estimate">
+              <div class="summary-top">
+                <p class="eyebrow">PRODUCTION ESTIMATE</p>
+                <span class="mono summary-tag">LIVE QUOTE</span>
+              </div>
+              <div id="summary-service" class="summary-row-block">
+                <span class="sum-lbl">Service</span>
+                <strong id="sum-service-name">Select a package</strong>
+                <span id="sum-service-price" class="mono sum-price">—</span>
+              </div>
+              <div class="summary-row-block">
+                <span class="sum-lbl">Stage &amp; Schedule</span>
+                <strong id="sum-stage-name">Soundstage A</strong>
+                <span id="sum-date-slot" class="sum-meta">No date selected yet</span>
+              </div>
+              <div class="summary-row-block">
+                <span class="sum-lbl">Gear Add-Ons</span>
+                <ul id="sum-addons-list" class="sum-addons">
+                  <li class="muted-li">None selected</li>
+                </ul>
+              </div>
+              <div class="summary-totals">
+                <div class="tot-line">
+                  <span>Subtotal</span>
+                  <span id="sum-subtotal" class="mono">₹0</span>
+                </div>
+                <div class="tot-line tot-grand">
+                  <span>Estimated Total</span>
+                  <span id="sum-total" class="mono">₹0</span>
+                </div>
+                <div class="tot-line tot-deposit">
+                  <span>50% Retainer to Lock</span>
+                  <span id="sum-deposit" class="mono">₹0</span>
+                </div>
+              </div>
+              <p class="sum-footnote">Need a custom multi-day shoot or outstation quote? Call us at <span class="mono">+91 98200 41100</span>.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Client Booking Tracker -->
+      <section id="tracker" class="section section-alt page-view">
+        <div class="container">
+          <a href="#hero" class="page-back-link mono">← Back to Home</a>
+          <div class="tracker-box reveal visible">
+            <div class="tracker-head">
+              <div>
+                <p class="eyebrow">05 / LIVE ORDER TRACKER</p>
+                <h2 class="section-title">Track your <em>production status.</em></h2>
+                <p class="section-desc">Enter your Booking ID (e.g. <button type="button" class="sample-id mono" data-id="PF-2026-1041">PF-2026-1041</button> or <button type="button" class="sample-id mono" data-id="PF-2026-1043">PF-2026-1043</button>) or client email to view live milestones synced from our studio dashboard.</p>
+              </div>
+            </div>
+
+            <form id="tracker-form" class="tracker-form">
+              <input type="text" id="tracker-input" class="input" placeholder="Booking ID or email address (e.g. PF-2026-1041)" required />
+              <button type="submit" class="btn-primary">Check Status</button>
+            </form>
+
+            <div id="tracker-result" class="tracker-result" hidden></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Architectural Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <img src="assets/pranny-logo.jpg" alt="Pranny Films Logo" class="brand-logo" />
+            <span class="brand-text">
+              <strong>PRANNY FILMS</strong>
+              <small>STUDIO &amp; PRODUCTION</small>
+            </span>
+          </div>
+          <p class="footer-desc">
+            Crafting cinema-grade weddings, brand commercials, music videos, and post-production finishes out of our full-service studio complex.
+          </p>
+        </div>
+
+        <div>
+          <h4>Studio Hours</h4>
+          <p class="footer-txt">Mon – Sat · 09:00 – 21:00 IST</p>
+          <p class="footer-txt">Sun · Reserved Shoots Only</p>
+          <p class="footer-txt mono mt-8">studio@prannyfilms.in</p>
+          <p class="footer-txt mono">+91 98200 41100</p>
+        </div>
+
+        <div>
+          <h4>Location</h4>
+          <p class="footer-txt">Main Road Baro Bazar - 851118</p>
+          <p class="footer-txt">Barauni, Begusarai</p>
+          <p class="footer-txt">Bihar, India</p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#services">Production Packages</a></li>
+            <li><a href="#portfolio">Screening Room</a></li>
+            <li><a href="#booking">Online Booking</a></li>
+            <li><a href="#tracker">Track My Booking</a></li>
+            <li><button type="button" id="footer-customer-btn" class="link-btn">Client Login / My Bookings →</button></li>
+            <li><button type="button" id="footer-admin-btn" class="link-btn">Studio Management Portal →</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© 2026 Pranny Films. All rights reserved.</span>
+        <span class="mono">ALL SYSTEMS OPERATIONAL · v2.6</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       STUDIO MANAGEMENT SYSTEM (ADMIN PORTAL)
+       ===================================================================== -->
+  <div id="admin-shell" class="admin-shell" hidden>
+    <!-- Sidebar -->
+    <aside id="admin-sidebar" class="admin-sidebar">
+      <div class="admin-brand">
+        <img src="assets/pranny-logo.jpg" alt="Pranny Films Logo" class="brand-logo" />
+        <div>
+          <strong>PRANNY FILMS</strong>
+          <small class="mono">STUDIO OS</small>
+        </div>
+      </div>
+
+      <nav class="admin-nav" aria-label="Studio Management Navigation">
+        <button type="button" class="admin-nav-btn active" data-view="overview">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Overview
+        </button>
+        <button type="button" class="admin-nav-btn" data-view="bookings">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          Bookings
+          <span id="nav-badge-bookings" class="nav-badge">0</span>
+        </button>
+        <button type="button" class="admin-nav-btn" data-view="calendar">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Studio Calendar
+        </button>
+        <button type="button" class="admin-nav-btn" data-view="pipeline">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="4" height="15" rx="1"/></svg>
+          Pipeline
+        </button>
+        <button type="button" class="admin-nav-btn" data-view="clients">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Clients CRM
+        </button>
+        <button type="button" class="admin-nav-btn" data-view="inventory">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Gear &amp; Packages
+        </button>
+        <button type="button" class="admin-nav-btn" data-view="invoices">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Invoices
+        </button>
+      </nav>
+
+      <div class="admin-sidebar-foot">
+        <button type="button" id="admin-currency-btn" class="btn-ghost-sm full mono">₹ INR</button>
+        <button type="button" id="export-csv-btn" class="btn-ghost-sm full">Export CSV</button>
+        <button type="button" id="reset-demo-btn" class="btn-ghost-sm full danger-txt">Reset Demo Data</button>
+        <button type="button" id="back-to-site-btn" class="btn-outline-sm full">← Public Website</button>
+        <button type="button" id="admin-logout-btn" class="btn-ghost-sm full danger-txt">Lock &amp; Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Admin Workspace -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button type="button" id="admin-mobile-toggle" class="icon-btn show-mobile" aria-label="Toggle sidebar">☰</button>
+          <div>
+            <h1 id="admin-view-title">Studio Overview</h1>
+            <p id="admin-view-sub" class="admin-sub">Live snapshot across bookings, stages, gear &amp; revenue.</p>
+          </div>
+        </div>
+        <div class="admin-topbar-right">
+          <span id="supabase-status-badge" class="status-pill st-warn" title="Live Supabase Database Sync">Connecting…</span>
+          <a href="https://supabase.com/dashboard/project/bykdhvzgytofccylxbuv/editor" target="_blank" rel="noopener" class="btn-ghost-sm" title="Open live Supabase Table Editor">Supabase DB ↗</a>
+          <button type="button" id="admin-sync-btn" class="btn-ghost-sm" title="Pull latest data from Supabase">↻ Sync</button>
+          <button type="button" id="admin-new-booking-btn" class="btn-primary-sm">+ New Booking</button>
+          <div class="admin-user-pill">
+            <span class="avatar">SK</span>
+            <span class="hide-sm">SUNNY KUMAR YADAV</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <!-- View 1: Overview -->
+        <section id="view-overview" class="admin-view active"></section>
+        <!-- View 2: Bookings -->
+        <section id="view-bookings" class="admin-view"></section>
+        <!-- View 3: Calendar -->
+        <section id="view-calendar" class="admin-view"></section>
+        <!-- View 4: Pipeline -->
+        <section id="view-pipeline" class="admin-view"></section>
+        <!-- View 5: Clients -->
+        <section id="view-clients" class="admin-view"></section>
+        <!-- View 6: Inventory & Packages -->
+        <section id="view-inventory" class="admin-view"></section>
+        <!-- View 7: Invoices -->
+        <section id="view-invoices" class="admin-view"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODALS & DRAWERS
+       ===================================================================== -->
+  <!-- Portfolio Screening Room Lightbox -->
+  <div id="lightbox-modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Film Screening Room">
+    <div class="modal-backdrop" data-close="lightbox-modal"></div>
+    <div class="modal-card lightbox-card">
+      <button type="button" class="modal-close" data-close="lightbox-modal" aria-label="Close">✕</button>
+      <div class="lightbox-media">
+        <img id="lb-image" src="" alt="" />
+        <span id="lb-duration" class="lb-timecode mono">00:00</span>
+      </div>
+      <div class="lightbox-body">
+        <div>
+          <p id="lb-category" class="eyebrow">WEDDINGS · 2026</p>
+          <h3 id="lb-title">Film Title</h3>
+          <p id="lb-note" class="lb-note"></p>
+        </div>
+        <dl class="lb-specs">
+          <div><dt>Client</dt><dd id="lb-client">—</dd></div>
+          <div><dt>Camera</dt><dd id="lb-camera">—</dd></div>
+          <div><dt>Optics</dt><dd id="lb-lens">—</dd></div>
+          <div><dt>Colorist</dt><dd id="lb-colorist">—</dd></div>
+        </dl>
+        <div class="lb-actions">
+          <button type="button" id="lb-book-similar" class="btn-primary-sm">Book Similar Production</button>
+          <button type="button" class="btn-ghost-sm" data-close="lightbox-modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Sign-In / Sign-Up Modal -->
+  <div id="customer-auth-modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Customer Login">
+    <div class="modal-backdrop" data-close="customer-auth-modal"></div>
+    <div class="modal-card auth-card">
+      <button type="button" class="modal-close" data-close="customer-auth-modal" aria-label="Close">✕</button>
+      <p class="eyebrow">PRANNY FILMS · CLIENT ACCOUNT</p>
+      <h3>Customer Portal</h3>
+      <p class="wiz-sub">Sign in to view your shoot schedule, live edit progress, and downloadable invoices.</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+      </div>
+
+      <p id="cust-auth-error" class="auth-error" hidden></p>
+
+      <!-- Sign In Form -->
+      <form id="customer-login-form" class="mt-16">
+        <div class="field-group">
+          <label for="cust-login-email" class="field-label">Email Address</label>
+          <input type="email" id="cust-login-email" class="input" placeholder="you@domain.com" autocomplete="username" required />
+        </div>
+        <div class="field-group mt-12">
+          <label for="cust-login-password" class="field-label">Password</label>
+          <input type="password" id="cust-login-password" class="input" placeholder="Enter your password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn-primary full mt-16">Sign In to My Account</button>
+      </form>
+
+      <!-- Create Account Form -->
+      <form id="customer-register-form" class="mt-16" hidden>
+        <div class="field-group">
+          <label for="cust-reg-name" class="field-label">Full Name *</label>
+          <input type="text" id="cust-reg-name" class="input" placeholder="e.g. Priya Nair" required />
+        </div>
+        <div class="field-group mt-12">
+          <label for="cust-reg-company" class="field-label">Brand / Organization</label>
+          <input type="text" id="cust-reg-company" class="input" placeholder="Optional (or Private Client)" />
+        </div>
+        <div class="field-group mt-12">
+          <label for="cust-reg-email" class="field-label">Email Address *</label>
+          <input type="email" id="cust-reg-email" class="input" placeholder="you@domain.com" required />
+        </div>
+        <div class="field-group mt-12">
+          <label for="cust-reg-phone" class="field-label">Phone / WhatsApp *</label>
+          <input type="tel" id="cust-reg-phone" class="input" placeholder="+91 98XXX XXXXX" required />
+        </div>
+        <div class="field-group mt-12">
+          <label for="cust-reg-password" class="field-label">Create Password *</label>
+          <input type="password" id="cust-reg-password" class="input" placeholder="Min. 6 characters" minlength="6" required />
+        </div>
+        <button type="submit" class="btn-primary full mt-16">Create Client Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Customer My Account / Bookings Dashboard Modal -->
+  <div id="customer-portal-modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="My Client Account">
+    <div class="modal-backdrop" data-close="customer-portal-modal"></div>
+    <div class="modal-card modal-lg cust-portal-card">
+      <div class="cust-portal-head">
+        <div class="cust-profile-row">
+          <span id="cust-avatar" class="avatar avatar-lg">AK</span>
+          <div>
+            <p class="eyebrow" style="margin-bottom:4px;">CLIENT ACCOUNT</p>
+            <h3 id="cust-portal-name">Customer Name</h3>
+            <p id="cust-portal-meta" class="td-sub mono"></p>
+          </div>
+        </div>
+        <div class="row-gap">
+          <button type="button" id="cust-logout-btn" class="btn-ghost-sm danger-txt">Sign Out</button>
+          <button type="button" class="modal-close static" data-close="customer-portal-modal" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <div id="cust-portal-body" class="cust-portal-body"></div>
+    </div>
+  </div>
+
+  <!-- Admin Sign-In / First-Time Setup Modal -->
+  <div id="admin-login-modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Studio Portal Admin Sign In">
+    <div class="modal-backdrop" data-close="admin-login-modal"></div>
+    <div class="modal-card auth-card">
+      <button type="button" class="modal-close" data-close="admin-login-modal" aria-label="Close">✕</button>
+      <p class="eyebrow">🔒 PRIVATE · OWNER ONLY</p>
+      <h3 id="admin-auth-heading">Admin Login</h3>
+      <p id="admin-auth-sub" class="wiz-sub">Enter your private admin email and password to unlock Studio Portal.</p>
+      <p id="admin-auth-error" class="auth-error" hidden></p>
+
+      <!-- Sign In Form -->
+      <form id="admin-login-form" class="mt-16">
+        <div class="field-group">
+          <label for="login-email" class="field-label">Admin Email</label>
+          <input type="email" id="login-email" class="input" placeholder="sunnykumarspns@gmail.com" autocomplete="username" required />
+        </div>
+        <div class="field-group mt-12">
+          <label for="login-pin" class="field-label">Password</label>
+          <input type="password" id="login-pin" class="input" placeholder="Enter your password" autocomplete="current-password" required />
+        </div>
+        <p class="demo-hint">Only the studio owner can unlock Studio Portal. Your cloud database stays protected by Supabase RLS.</p>
+        <button type="submit" id="admin-login-submit" class="btn-primary full mt-16">Unlock Studio Portal</button>
+      </form>
+
+      <!-- First-Time Local Admin Password Setup -->
+      <form id="admin-setup-form" class="mt-16" hidden>
+        <div class="field-group">
+          <label for="setup-email" class="field-label">Owner Admin Email</label>
+          <input type="email" id="setup-email" class="input" value="sunnykumarspns@gmail.com" required />
+        </div>
+        <div class="field-group mt-12">
+          <label for="setup-password" class="field-label">Create Admin Password *</label>
+          <input type="password" id="setup-password" class="input" placeholder="Choose a strong password (min 6 chars)" minlength="6" required />
+        </div>
+        <div class="field-group mt-12">
+          <label for="setup-confirm" class="field-label">Confirm Password *</label>
+          <input type="password" id="setup-confirm" class="input" placeholder="Re-enter password" minlength="6" required />
+        </div>
+        <p class="demo-hint">Saved encrypted (SHA-256) in this browser. For full multi-device cloud admin edits, also add this email inside Supabase Auth.</p>
+        <button type="submit" class="btn-primary full mt-16">Set Password &amp; Open Portal</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Booking Detail / Edit Slide-Over Drawer (Admin) -->
+  <div id="booking-drawer" class="drawer" hidden role="dialog" aria-modal="true" aria-label="Booking Details">
+    <div class="modal-backdrop" data-close="booking-drawer"></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <p id="drw-ref" class="eyebrow mono">PF-2026-0000</p>
+          <h3 id="drw-client">Booking Details</h3>
+        </div>
+        <button type="button" class="modal-close static" data-close="booking-drawer" aria-label="Close">✕</button>
+      </div>
+      <div id="drw-body" class="drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- Admin New Booking Modal -->
+  <div id="new-booking-modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Create New Studio Booking">
+    <div class="modal-backdrop" data-close="new-booking-modal"></div>
+    <div class="modal-card modal-md">
+      <button type="button" class="modal-close" data-close="new-booking-modal" aria-label="Close">✕</button>
+      <p class="eyebrow">MANUAL ENTRY</p>
+      <h3>Create Studio Booking</h3>
+      <form id="admin-new-booking-form" class="mt-16">
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="nb-name" class="field-label">Client Name *</label>
+            <input type="text" id="nb-name" class="input" required />
+          </div>
+          <div class="field-group">
+            <label for="nb-company" class="field-label">Company / Brand</label>
+            <input type="text" id="nb-company" class="input" placeholder="Private Client" />
+          </div>
+          <div class="field-group">
+            <label for="nb-email" class="field-label">Email *</label>
+            <input type="email" id="nb-email" class="input" required />
+          </div>
+          <div class="field-group">
+            <label for="nb-phone" class="field-label">Phone *</label>
+            <input type="tel" id="nb-phone" class="input" required />
+          </div>
+          <div class="field-group">
+            <label for="nb-service" class="field-label">Service / Package</label>
+            <select id="nb-service" class="input"></select>
+          </div>
+          <div class="field-group">
+            <label for="nb-stage" class="field-label">Stage</label>
+            <select id="nb-stage" class="input">
+              <option value="Soundstage A">Soundstage A</option>
+              <option value="Cyclorama Floor">Cyclorama Floor</option>
+              <option value="Acoustic Stage B">Acoustic Stage B</option>
+              <option value="Color Suite 01">Color Suite 01</option>
+              <option value="On Location">On Location</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="nb-date" class="field-label">Shoot Date *</label>
+            <input type="date" id="nb-date" class="input" required />
+          </div>
+          <div class="field-group">
+            <label for="nb-slot" class="field-label">Time Slot</label>
+            <select id="nb-slot" class="input">
+              <option value="Full Day (09:00 – 19:00)">Full Day (09:00 – 19:00)</option>
+              <option value="Morning (09:00 – 13:00)">Morning (09:00 – 13:00)</option>
+              <option value="Afternoon (13:00 – 20:00)">Afternoon (13:00 – 20:00)</option>
+              <option value="Evening (14:00 – 22:00)">Evening (14:00 – 22:00)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="nb-status" class="field-label">Initial Status</label>
+            <select id="nb-status" class="input"></select>
+          </div>
+          <div class="field-group">
+            <label for="nb-crew" class="field-label">Lead Crew</label>
+            <select id="nb-crew" class="input"></select>
+          </div>
+          <div class="field-group span-2">
+            <label for="nb-brief" class="field-label">Production Brief / Notes</label>
+            <textarea id="nb-brief" class="input textarea" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="modal-actions mt-20">
+          <button type="button" class="btn-ghost-sm" data-close="new-booking-modal">Cancel</button>
+          <button type="submit" class="btn-primary">Save Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Enlarged UPI QR Code Modal -->
+  <div id="qr-modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Pranny Films UPI QR Code">
+    <div class="modal-backdrop" data-close="qr-modal"></div>
+    <div class="modal-card qr-modal-card">
+      <button type="button" class="modal-close" data-close="qr-modal" aria-label="Close">✕</button>
+      <p class="eyebrow" style="margin-bottom:4px;">PRANNY FILMS · SUNNY KUMAR</p>
+      <h3 style="margin:0 0 14px; font-family:var(--font-display); font-size:1.75rem; font-weight:500;">Scan to Pay via UPI</h3>
+      <div class="qr-modal-frame">
+        <img src="assets/upi-qr.jpg" alt="Pranny Films - Sunny Kumar All-in-One UPI QR Code" />
+      </div>
+      <p class="td-sub mt-12" style="margin-bottom:0;">Works with Google Pay · PhonePe · Paytm · BHIM · All UPI Apps</p>
+    </div>
+  </div>
+
+  <!-- Printable Invoice / Receipt Modal -->
+  <div id="invoice-modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Invoice Preview">
+    <div class="modal-backdrop" data-close="invoice-modal"></div>
+    <div class="modal-card modal-lg invoice-card">
+      <div class="invoice-toolbar no-print">
+        <span class="mono">PRINT-READY DOCUMENT</span>
+        <div class="row-gap">
+          <button type="button" id="do-print-btn" class="btn-primary-sm">Print / Save PDF</button>
+          <button type="button" class="modal-close static" data-close="invoice-modal" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div id="invoice-print-area" class="invoice-paper"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="supabase.js"></script>
+  <script src="public.js"></script>
+  <script src="admin.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
