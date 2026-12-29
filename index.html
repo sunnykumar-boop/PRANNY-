@@ -42,10 +42,6 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
             <span id="customer-btn-label">Client Login</span>
           </button>
-          <button id="open-admin-btn" class="btn-outline-sm" title="Private Admin Login">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            Studio Portal
-          </button>
           <a href="#booking" class="btn-primary-sm">Book Session</a>
           <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
             <span></span><span></span>
@@ -63,8 +59,7 @@
         <a href="#tracker">Track Order</a>
         <div class="mobile-nav-actions">
           <button id="mobile-customer-btn" class="btn-outline-sm full">Client Login</button>
-          <button id="mobile-admin-btn" class="btn-outline-sm full">Studio Portal</button>
-          <a href="#booking" class="btn-primary-sm full mobile-span-2">Book Session</a>
+          <a href="#booking" class="btn-primary-sm full">Book Session</a>
         </div>
       </div>
     </header>
@@ -623,7 +618,6 @@
             <li><a href="#booking">Online Booking</a></li>
             <li><a href="#tracker">Track My Booking</a></li>
             <li><button type="button" id="footer-customer-btn" class="link-btn">Client Login / My Bookings →</button></li>
-            <li><button type="button" id="footer-admin-btn" class="link-btn">Studio Management Portal →</button></li>
           </ul>
         </div>
       </div>
@@ -841,46 +835,27 @@
     </div>
   </div>
 
-  <!-- Admin Sign-In / First-Time Setup Modal -->
-  <div id="admin-login-modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Studio Portal Admin Sign In">
+  <!-- Admin Sign-In Modal (Real Supabase Auth Only — Private #admin Route) -->
+  <div id="admin-login-modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Admin Sign In">
     <div class="modal-backdrop" data-close="admin-login-modal"></div>
     <div class="modal-card auth-card">
       <button type="button" class="modal-close" data-close="admin-login-modal" aria-label="Close">✕</button>
-      <p class="eyebrow">🔒 PRIVATE · OWNER ONLY</p>
-      <h3 id="admin-auth-heading">Admin Login</h3>
-      <p id="admin-auth-sub" class="wiz-sub">Enter your private admin email and password to unlock Studio Portal.</p>
+      <p class="eyebrow">🔒 PRIVATE · ADMIN ONLY</p>
+      <h3>Admin Sign In</h3>
+      <p class="wiz-sub">Authorized Pranny Films admin credentials required via Supabase Auth.</p>
       <p id="admin-auth-error" class="auth-error" hidden></p>
 
-      <!-- Sign In Form -->
       <form id="admin-login-form" class="mt-16">
         <div class="field-group">
           <label for="login-email" class="field-label">Admin Email</label>
-          <input type="email" id="login-email" class="input" placeholder="sunnykumarspns@gmail.com" autocomplete="username" required />
+          <input type="email" id="login-email" class="input" placeholder="Enter admin email" autocomplete="username" required />
         </div>
         <div class="field-group mt-12">
           <label for="login-pin" class="field-label">Password</label>
-          <input type="password" id="login-pin" class="input" placeholder="Enter your password" autocomplete="current-password" required />
+          <input type="password" id="login-pin" class="input" placeholder="Enter password" autocomplete="current-password" required />
         </div>
-        <p class="demo-hint">Only the studio owner can unlock Studio Portal. Your cloud database stays protected by Supabase RLS.</p>
-        <button type="submit" id="admin-login-submit" class="btn-primary full mt-16">Unlock Studio Portal</button>
-      </form>
-
-      <!-- First-Time Local Admin Password Setup -->
-      <form id="admin-setup-form" class="mt-16" hidden>
-        <div class="field-group">
-          <label for="setup-email" class="field-label">Owner Admin Email</label>
-          <input type="email" id="setup-email" class="input" value="sunnykumarspns@gmail.com" required />
-        </div>
-        <div class="field-group mt-12">
-          <label for="setup-password" class="field-label">Create Admin Password *</label>
-          <input type="password" id="setup-password" class="input" placeholder="Choose a strong password (min 6 chars)" minlength="6" required />
-        </div>
-        <div class="field-group mt-12">
-          <label for="setup-confirm" class="field-label">Confirm Password *</label>
-          <input type="password" id="setup-confirm" class="input" placeholder="Re-enter password" minlength="6" required />
-        </div>
-        <p class="demo-hint">Saved encrypted (SHA-256) in this browser. For full multi-device cloud admin edits, also add this email inside Supabase Auth.</p>
-        <button type="submit" class="btn-primary full mt-16">Set Password &amp; Open Portal</button>
+        <p class="demo-hint">Protected by Supabase Auth &amp; Row-Level Security.</p>
+        <button type="submit" id="admin-login-submit" class="btn-primary full mt-16">Sign In to Studio Portal</button>
       </form>
     </div>
   </div>
