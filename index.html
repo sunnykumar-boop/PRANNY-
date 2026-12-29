@@ -42,6 +42,10 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
             <span id="customer-btn-label">Client Login</span>
           </button>
+          <button id="open-admin-btn" class="btn-outline-sm" title="Private Admin Login">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Studio Portal
+          </button>
           <a href="#booking" class="btn-primary-sm">Book Session</a>
           <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
             <span></span><span></span>
@@ -59,7 +63,8 @@
         <a href="#tracker">Track Order</a>
         <div class="mobile-nav-actions">
           <button id="mobile-customer-btn" class="btn-outline-sm full">Client Login</button>
-          <a href="#booking" class="btn-primary-sm full">Book Session</a>
+          <button id="mobile-admin-btn" class="btn-outline-sm full">Studio Portal</button>
+          <a href="#booking" class="btn-primary-sm full mobile-span-2">Book Session</a>
         </div>
       </div>
     </header>
@@ -618,6 +623,7 @@
             <li><a href="#booking">Online Booking</a></li>
             <li><a href="#tracker">Track My Booking</a></li>
             <li><button type="button" id="footer-customer-btn" class="link-btn">Client Login / My Bookings →</button></li>
+            <li><button type="button" id="footer-admin-btn" class="link-btn">Studio Management Portal →</button></li>
           </ul>
         </div>
       </div>
