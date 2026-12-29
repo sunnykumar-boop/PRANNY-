@@ -2926,6 +2926,493 @@ tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
   .page-view { padding-top: 108px; }
 }
 
+/* ==========================================================================
+   MOBILE-FIRST LUXURY APP POLISH (Android & iPhone)
+   ========================================================================== */
+html, body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 860px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .nav-inner {
+    height: 64px;
+    gap: 12px;
+  }
+
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-text strong {
+    font-size: 0.82rem;
+    letter-spacing: 0.13em;
+  }
+
+  .brand-text small {
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+  }
+
+  /* Frosted mobile nav drawer with generous touch targets */
+  .mobile-nav {
+    background: rgba(11, 13, 17, 0.97);
+    backdrop-filter: blur(18px);
+    padding: 16px 18px 22px;
+    gap: 4px;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
+  }
+
+  .mobile-nav a {
+    padding: 11px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 0.98rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .mobile-nav a.active {
+    background: var(--accent-soft);
+    color: var(--accent-bright);
+  }
+
+  .mobile-nav-actions {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .mobile-nav-actions .btn-outline-sm,
+  .mobile-nav-actions .btn-primary-sm {
+    min-height: 44px;
+    font-size: 0.86rem;
+  }
+
+  /* Hero section — crisp centering, readable display type & mobile vignette */
+  #hero .hero {
+    padding: 96px 0 36px;
+    min-height: auto;
+  }
+
+  .hero-vignette {
+    background:
+      linear-gradient(180deg, rgba(10, 11, 13, 0.72) 0%, rgba(10, 11, 13, 0.62) 40%, rgba(10, 11, 13, 0.96) 100%),
+      linear-gradient(90deg, rgba(10, 11, 13, 0.78) 0%, rgba(10, 11, 13, 0.45) 100%);
+  }
+
+  .hero-img {
+    object-position: 62% 28%;
+  }
+
+  .hero-content {
+    margin: 0 auto;
+    width: calc(100% - 28px);
+    max-width: 100%;
+  }
+
+  .hero-title {
+    font-size: clamp(2.45rem, 10.5vw, 3.6rem);
+    line-height: 1.02;
+  }
+
+  .hero-lead {
+    font-size: 0.94rem;
+    line-height: 1.58;
+    margin: 16px 0 24px;
+  }
+
+  .hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .hero-cta-row .btn-primary,
+  .hero-cta-row .btn-ghost {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  .hero-cta-row .btn-ghost {
+    border: 1px solid var(--border-strong);
+    background: rgba(16, 19, 24, 0.55);
+  }
+
+  .hero-meta-strip {
+    margin-top: 30px;
+    padding-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    text-align: left;
+  }
+
+  .hero-meta-strip .meta-sep {
+    display: none;
+  }
+
+  .meta-val {
+    font-size: 1.12rem;
+  }
+
+  .meta-lbl {
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* Home 5-card Directory — compact 2-column app grid on mobile */
+  .home-dir-wrap {
+    margin-top: 28px;
+  }
+
+  .home-dir-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+
+  .home-dir-card {
+    padding: 12px 13px;
+  }
+
+  .home-dir-card:last-child {
+    grid-column: span 2;
+  }
+
+  .home-dir-card strong {
+    font-size: 0.9rem;
+  }
+
+  .home-dir-card small {
+    font-size: 0.7rem;
+  }
+
+  /* Home Wedding Showcase */
+  .home-showcase {
+    padding: 52px 0 64px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .page-view {
+    padding-top: 88px;
+    padding-bottom: 56px;
+  }
+
+  .page-back-link {
+    margin-bottom: 16px;
+  }
+
+  .section-head {
+    margin-bottom: 28px;
+    gap: 14px;
+  }
+
+  .section-title {
+    font-size: clamp(1.9rem, 7.6vw, 2.5rem);
+  }
+
+  .section-desc {
+    font-size: 0.88rem;
+  }
+
+  .wedding-scene-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .wedding-scene-card:first-child .wedding-scene-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .wedding-scene-caption {
+    padding: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .wedding-scene-caption h3 {
+    font-size: 1.45rem;
+  }
+
+  .wedding-scene-caption p {
+    font-size: 0.78rem;
+  }
+
+  .home-cta-banner {
+    margin-top: 28px;
+    padding: 22px 18px;
+    gap: 16px;
+  }
+
+  .home-cta-banner .row-gap {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .home-cta-banner .btn-primary,
+  .home-cta-banner .btn-outline {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  /* Horizontal scroll-snap filter pills on mobile */
+  .filter-pills {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    font-size: 0.78rem;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form input focus */
+  .input,
+  select.input,
+  textarea.input {
+    font-size: 16px;
+    padding: 12px 13px;
+  }
+
+  /* Cards & Equipment Locker */
+  .service-card,
+  .stage-body,
+  .locker-panel {
+    padding: 20px 18px;
+  }
+
+  .pf-info {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 16px;
+    gap: 4px;
+  }
+
+  .pf-meta {
+    text-align: left;
+  }
+
+  /* Booking Wizard Calendar — crisp 7-column mobile fit */
+  .cal-grid {
+    gap: 4px;
+  }
+
+  .cal-day {
+    aspect-ratio: 1;
+    font-size: 0.78rem;
+    border-radius: 6px;
+  }
+
+  .cal-day small {
+    font-size: 0.44rem;
+    letter-spacing: 0;
+  }
+
+  .cal-weekdays {
+    font-size: 0.6rem;
+    gap: 4px;
+  }
+
+  .addon-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .addon-right {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 32px;
+  }
+
+  .wiz-footer {
+    gap: 10px;
+  }
+
+  .wiz-footer .btn-primary {
+    min-height: 46px;
+    flex: 1;
+  }
+
+  .success-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .success-actions > button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  /* Modals — comfortable mobile framing */
+  .modal {
+    padding: 12px;
+    align-items: center;
+  }
+
+  .modal-card {
+    max-height: 90dvh;
+    border-radius: var(--radius-md);
+  }
+
+  .auth-card,
+  .modal-md,
+  .qr-modal-card {
+    padding: 22px 18px;
+  }
+
+  .cust-portal-head,
+  .cust-portal-body {
+    padding: 18px 16px;
+  }
+
+  .cust-bk-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .cust-bk-card .row-gap {
+    width: 100%;
+  }
+
+  .cust-bk-card .row-gap > button {
+    flex: 1;
+  }
+
+  .lightbox-body {
+    padding: 18px 16px;
+    gap: 16px;
+  }
+
+  .lb-actions {
+    flex-direction: column-reverse;
+  }
+
+  .lb-actions > button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  /* Admin Portal Mobile Ergonomics */
+  .admin-topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .admin-topbar h1 {
+    font-size: 1.4rem;
+  }
+
+  .admin-topbar-right {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .admin-topbar-right .btn-primary-sm {
+    flex: 1;
+    min-height: 38px;
+  }
+
+  .admin-content {
+    padding: 18px 14px 48px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .kpi-grid {
+    gap: 10px;
+  }
+
+  .kpi-card {
+    padding: 14px;
+  }
+
+  .kpi-val {
+    font-size: 1.2rem;
+  }
+
+  .kanban-board {
+    grid-auto-columns: 82vw;
+    scroll-snap-type: x mandatory;
+  }
+
+  .kanban-col {
+    scroll-snap-align: start;
+  }
+
+  .adm-cal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-cal-cell.empty {
+    display: none;
+  }
+
+  .adm-cal-cell {
+    min-height: 76px;
+  }
+
+  .confirm-qr-preview {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Toast positioned neatly above bottom thumb bar */
+  .toast-container {
+    left: 14px;
+    right: 14px;
+    bottom: 16px;
+  }
+
+  .toast {
+    text-align: center;
+    padding: 11px 14px;
+  }
+
+  .site-footer {
+    padding: 44px 0 26px;
+  }
+}
+
+@media (max-width: 400px) {
+  .kpi-grid,
+  .cust-kpi-row,
+  .home-dir-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-dir-card:last-child {
+    grid-column: auto;
+  }
+
+  .hero-meta-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 860px) {
   .nav-actions .nav-customer-btn { display: none; }
   .cust-kpi-row { grid-template-columns: repeat(2, 1fr); }
