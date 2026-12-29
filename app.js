@@ -511,6 +511,12 @@ window.PrannyApp = (function () {
       toast("Signed out of your client account.");
     });
 
+    document.getElementById("open-admin-btn")?.addEventListener("click", requestAdminAccess);
+    document.getElementById("mobile-admin-btn")?.addEventListener("click", () => {
+      document.getElementById("mobile-nav")?.setAttribute("hidden", "");
+      requestAdminAccess();
+    });
+    document.getElementById("footer-admin-btn")?.addEventListener("click", requestAdminAccess);
     document.getElementById("back-to-site-btn")?.addEventListener("click", () => {
       showPublicSite();
       navigateTo("hero");
