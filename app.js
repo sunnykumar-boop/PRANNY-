@@ -102,34 +102,18 @@ window.PrannyApp = (function () {
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  const LOCAL_ADMIN_KEY = "pranny_owner_auth_v1";
-  const LOCAL_ADMIN_SESSION = "pranny_owner_unlocked_v1";
-
-  function isLocalAdminUnlocked() {
-    return sessionStorage.getItem(LOCAL_ADMIN_SESSION) === "1";
+  // Clear any legacy local admin bypass keys
+  function clearLegacyLocalAdmin() {
+    localStorage.removeItem("pranny_owner_auth_v1");
+    sessionStorage.removeItem("pranny_owner_unlocked_v1");
   }
 
-  function getLocalAdminRecord() {
-    try {
-      const raw = localStorage.getItem(LOCAL_ADMIN_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch {
-      return null;
-    }
-  }
-
-  async function hashPassword(password, salt) {
-    const data = new TextEncoder().encode(`${salt}:${password}`);
-    const digest = await crypto.subtle.digest("SHA-256", data);
-    return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
-  }
-
-  function isAnyAdminUnlocked() {
-    return Boolean(window.PrannySupabase?.isAdminSignedIn()) || isLocalAdminUnlocked();
+  function isAdminAuthorized() {
+    return Boolean(window.PrannySupabase?.isAdminSignedIn());
   }
 
   function showAdminPortal() {
-    if (!isAnyAdminUnlocked()) {
+    if (!isAdminAuthorized()) {
       requestAdminAccess();
       return;
     }
@@ -151,30 +135,9 @@ window.PrannyApp = (function () {
       errEl.hidden = true;
       errEl.textContent = "";
     }
-    if (isAnyAdminUnlocked()) {
+    if (isAdminAuthorized()) {
       showAdminPortal();
       return;
-    }
-
-    const rec = getLocalAdminRecord();
-    const loginForm = document.getElementById("admin-login-form");
-    const setupForm = document.getElementById("admin-setup-form");
-    const heading = document.getElementById("admin-auth-heading");
-    const sub = document.getElementById("admin-auth-sub");
-
-    if (!rec) {
-      // First-time owner password creation right inside the modal
-      if (heading) heading.textContent = "Set Admin Password";
-      if (sub) sub.textContent = "First time opening Studio Portal — create your private owner password.";
-      loginForm?.setAttribute("hidden", "");
-      setupForm?.removeAttribute("hidden");
-    } else {
-      if (heading) heading.textContent = "Admin Login";
-      if (sub) sub.textContent = "Enter your private admin email and password to unlock Studio Portal.";
-      setupForm?.setAttribute("hidden", "");
-      loginForm?.removeAttribute("hidden");
-      const emailInput = document.getElementById("login-email");
-      if (emailInput && !emailInput.value) emailInput.value = rec.email || "sunnykumarspns@gmail.com";
     }
     openModal("admin-login-modal");
   }
@@ -548,46 +511,19 @@ window.PrannyApp = (function () {
       toast("Signed out of your client account.");
     });
 
-    document.getElementById("open-admin-btn")?.addEventListener("click", requestAdminAccess);
-    document.getElementById("mobile-admin-btn")?.addEventListener("click", requestAdminAccess);
-    document.getElementById("footer-admin-btn")?.addEventListener("click", requestAdminAccess);
-    document.getElementById("back-to-site-btn")?.addEventListener("click", showPublicSite);
+    document.getElementById("back-to-site-btn")?.addEventListener("click", () => {
+      showPublicSite();
+      navigateTo("hero");
+    });
 
     document.getElementById("admin-logout-btn")?.addEventListener("click", async () => {
       await window.PrannySupabase?.signOutAdmin();
-      sessionStorage.removeItem(LOCAL_ADMIN_SESSION);
+      clearLegacyLocalAdmin();
       state.adminSignedIn = false;
       persist();
       showPublicSite();
+      navigateTo("hero");
       toast("Studio Portal locked & signed out.");
-    });
-
-    // First-time owner password setup (SHA-256 hashed, never hardcoded)
-    document.getElementById("admin-setup-form")?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("setup-email").value.trim().toLowerCase();
-      const pass = document.getElementById("setup-password").value;
-      const confirmPass = document.getElementById("setup-confirm").value;
-      const errEl = document.getElementById("admin-auth-error");
-
-      if (pass !== confirmPass) {
-        if (errEl) {
-          errEl.textContent = "Passwords do not match. Please try again.";
-          errEl.hidden = false;
-        }
-        return;
-      }
-
-      const salt = `pf-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-      const hash = await hashPassword(pass, salt);
-      localStorage.setItem(LOCAL_ADMIN_KEY, JSON.stringify({ email, salt, hash }));
-      sessionStorage.setItem(LOCAL_ADMIN_SESSION, "1");
-      state.adminSignedIn = true;
-      persist();
-      e.target.reset();
-      closeModal("admin-login-modal");
-      showAdminPortal();
-      toast("Admin password saved! Welcome, Sunny Kumar Yadav.");
     });
 
     document.getElementById("admin-login-form")?.addEventListener("submit", async (e) => {
@@ -604,23 +540,7 @@ window.PrannyApp = (function () {
       }
 
       try {
-        // 1. Check local SHA-256 owner password first if configured
-        const rec = getLocalAdminRecord();
-        if (rec && rec.email === email) {
-          const checkHash = await hashPassword(password, rec.salt);
-          if (checkHash === rec.hash) {
-            sessionStorage.setItem(LOCAL_ADMIN_SESSION, "1");
-            state.adminSignedIn = true;
-            persist();
-            document.getElementById("login-pin").value = "";
-            closeModal("admin-login-modal");
-            showAdminPortal();
-            toast("Welcome back, Sunny! Studio Portal unlocked.");
-            return;
-          }
-        }
-
-        // 2. Otherwise verify against real Supabase Auth (admin role)
+        // Strict server-side verification via Supabase Auth (app_metadata.role === 'admin')
         await window.PrannySupabase.signInAdmin(email, password);
         await window.PrannySupabase.syncAdminData(state);
         state.adminSignedIn = true;
@@ -628,16 +548,16 @@ window.PrannyApp = (function () {
         document.getElementById("login-pin").value = "";
         closeModal("admin-login-modal");
         showAdminPortal();
-        toast("Welcome back, Sunny! Connected to live Supabase Admin.");
+        toast("Welcome back! Connected to live Supabase Admin.");
       } catch (err) {
         if (errEl) {
-          errEl.textContent = "Invalid admin email or password.";
+          errEl.textContent = err.message || "Invalid admin email or password.";
           errEl.hidden = false;
         }
       } finally {
         if (btn) {
           btn.disabled = false;
-          btn.textContent = "Unlock Studio Portal";
+          btn.textContent = "Sign In to Studio Portal";
         }
       }
     });
@@ -674,9 +594,13 @@ window.PrannyApp = (function () {
       }
     });
 
-    // Browser Back / Forward support
+    // Browser Back / Forward support (+ private #admin route for owner only)
     window.addEventListener("hashchange", () => {
       const hash = window.location.hash.replace("#", "") || "hero";
+      if (hash === "admin") {
+        requestAdminAccess();
+        return;
+      }
       if (PAGE_IDS.includes(hash)) navigateTo(hash, false);
     });
 
@@ -691,13 +615,19 @@ window.PrannyApp = (function () {
   }
 
   function init() {
+    clearLegacyLocalAdmin();
     syncCurrencyButtons();
     syncCustomerUI();
     bindGlobalEvents();
     window.PrannyPublic.init();
     window.PrannyAdmin.init();
     const initialPage = window.location.hash.replace("#", "") || "hero";
-    navigateTo(PAGE_IDS.includes(initialPage) ? initialPage : "hero", false);
+    if (initialPage === "admin") {
+      navigateTo("hero", false);
+      requestAdminAccess();
+    } else {
+      navigateTo(PAGE_IDS.includes(initialPage) ? initialPage : "hero", false);
+    }
 
     // Pull latest live data from Supabase cloud backend
     if (window.PrannySupabase) {
